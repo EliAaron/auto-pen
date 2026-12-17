@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Signature Stamp",
+  "version": "2.2",
+  "description": "Record your handwritten signature once, then redraw it on any signature pad (canvas) with a right-click or a hotkey.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "replay.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "draw-signature": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Draw the default signature on the visible signature pad"
+    },
+    "record-signature": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Record a new signature on the visible signature pad"
+    }
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Signature Stamp: manage signatures"
+  },
+  "options_page": "manage.html"
+}
