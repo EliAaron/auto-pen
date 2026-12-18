@@ -6,8 +6,8 @@
   opens the browser's own page for that. The shortcut line that sat under the
   tabs is gone.
 - The project is published under the MIT licence, with a privacy policy
-  (`PRIVACY.md`). The repository and the extension's folder are now called
-  `auto-pen`; if you load the extension from the folder, save a backup file,
+  (`PRIVACY.md`). The repository is now called `auto-pen` and the extension is
+  in its `extension` folder; if you load it from the folder, save a backup file,
   load the renamed folder and load the backup.
 
 ## 2.8 (2026-12-18)

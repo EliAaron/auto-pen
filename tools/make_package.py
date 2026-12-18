@@ -7,7 +7,7 @@ file goes to both stores: the manifest carries the entries each browser needs.
 Needs only Python. Do not zip the folder with Windows Explorer or PowerShell
 instead: Mozilla rejects archives whose paths use backslashes.
 
-This is not a build step. The zip holds the files of auto-pen/ as they are.
+This is not a build step. The zip holds the files of extension/ as they are.
 """
 import json
 import pathlib
@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-EXT = ROOT / "auto-pen"
+EXT = ROOT / "extension"
 SKIP = {".DS_Store", "Thumbs.db", "Desktop.ini"}
 
 

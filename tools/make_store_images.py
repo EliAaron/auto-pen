@@ -24,7 +24,7 @@ import pathlib
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-EXT = ROOT / "auto-pen"
+EXT = ROOT / "extension"
 OUT = ROOT / "store"
 
 spec = importlib.util.spec_from_file_location("smoke_test", ROOT / "tests" / "smoke_test.py")

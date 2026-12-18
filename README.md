@@ -38,7 +38,7 @@ Everything stays in the browser's local extension storage. Nothing is sent anywh
 Chrome or Edge:
 
 1. Open `chrome://extensions` (`edge://extensions`) and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `auto-pen/` folder of this repo.
+2. Click **Load unpacked** and choose the `extension/` folder of this repo.
 3. Click the extension's toolbar icon to open the Manage page.
 
 After changing code, click the reload icon on the extension's card, then
@@ -48,7 +48,7 @@ refresh any page you are testing on. Shortcuts can be changed at
 Firefox (140 or later):
 
 1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and choose `auto-pen/manifest.json`.
+2. Click **Load Temporary Add-on** and choose `extension/manifest.json`.
 3. The icon is in the Extensions menu (the puzzle piece) of the toolbar; pin it
    from there.
 
@@ -60,7 +60,7 @@ changed under Add-ons and themes, the gear button, **Manage Extension Shortcuts*
 ## Repo layout
 
 ```
-auto-pen/             the extension itself (load this folder in the browser)
+extension/            the extension itself (load this folder in the browser)
   manifest.json       Manifest V3
   background.js       context menus, shortcuts, script injection
   content.js          runs in pages: finds the pad, records strokes

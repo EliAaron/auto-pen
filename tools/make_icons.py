@@ -1,7 +1,7 @@
 """Render the extension's PNG icons from their SVG sources.
 
-    auto-pen/icons/icon.svg        ->  icon-48.png, icon-128.png
-    auto-pen/icons/icon-small.svg  ->  icon-16.png, icon-32.png
+    extension/icons/icon.svg        ->  icon-48.png, icon-128.png
+    extension/icons/icon-small.svg  ->  icon-16.png, icon-32.png
 
 Chrome does not take SVG for manifest icons, so the PNG files are committed and
 this script is not part of loading or running the extension. Run it only after
@@ -19,7 +19,7 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-ICONS = pathlib.Path(__file__).resolve().parent.parent / "auto-pen" / "icons"
+ICONS = pathlib.Path(__file__).resolve().parent.parent / "extension" / "icons"
 SOURCES = {16: "icon-small.svg", 32: "icon-small.svg", 48: "icon.svg", 128: "icon.svg"}
 
 

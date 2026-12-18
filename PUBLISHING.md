@@ -10,7 +10,7 @@ different, the fields are still the same ones.
 
 ## Before every upload
 
-1. Set the new `version` in `auto-pen/manifest.json` and describe the change in
+1. Set the new `version` in `extension/manifest.json` and describe the change in
    `CHANGELOG.md`. A store refuses a version number it has already seen.
 2. Run the tests (see `README.md`).
 3. Run `python tools/make_package.py`. It writes `dist/auto-pen-<version>.zip`.
@@ -45,7 +45,7 @@ A new account may have two published extensions at most; that is enough here.
 2. **Store listing** tab:
    - Description: the text under "Long description" below.
    - Category: **Tools** (under Productivity). Language: English.
-   - Store icon: `auto-pen/icons/icon-128.png`.
+   - Store icon: `extension/icons/icon-128.png`.
    - Screenshots: the four `store/screenshot-*.png` files, in their numbered order.
    - Small promo tile: `store/promo-small-440x280.png`.
    - Homepage URL and Support URL: the links above.

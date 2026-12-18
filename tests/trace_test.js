@@ -1,4 +1,4 @@
-// Tests for auto-pen/trace.js on synthetic drawings. No browser and no dependencies:
+// Tests for extension/trace.js on synthetic drawings. No browser and no dependencies:
 //
 //     node tests/trace_test.js
 //
@@ -7,7 +7,7 @@
 const path = require('path');
 
 global.window = {};
-require(path.join(__dirname, '..', 'auto-pen', 'trace.js'));
+require(path.join(__dirname, '..', 'extension', 'trace.js'));
 const { trace, otsu } = global.window.SigTrace;
 
 // ---------- drawing ----------

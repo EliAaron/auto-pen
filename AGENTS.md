@@ -7,7 +7,9 @@ that signs for you, and "Signature Autofill" carries the words people search
 for. Earlier names: Signature Stamp until 2.4, Autograph in 2.5 (too clever
 for the owner), Auto Signature in 2.6 and 2.7 (taken on Firefox Add-ons by
 email-signature add-ons). The repository (`EliAaron/auto-pen` on GitHub)
-and the extension folder (`auto-pen/`) were renamed with it. Three names in
+and the extension folder were renamed with it; the folder was `auto-pen/` for
+a moment and is `extension/` since the owner moved the repo into a folder that
+is itself called `auto-pen`. Three names in
 the code are older and stay: `SigReplay` and `SigTrace` ("Sig" is for
 signature), the content script's guard `__signatureStampLoaded` (a tab that
 still holds the script of an earlier version must recognise the new one as the
@@ -29,12 +31,12 @@ user-facing picture.
 - **No real signatures in the repo.** No signature images, exports or storage
   dumps in commits, tests or fixtures. Use synthetic shapes in tests.
 - **No build step, no dependencies.** Plain JS, HTML and CSS that the browser
-  loads directly from `auto-pen/`. Do not add a bundler or framework
+  loads directly from `extension/`. Do not add a bundler or framework
   unless the owner asks for one. `tools/make_package.py` only zips the folder.
 - **One folder for all browsers.** The same files and the same `manifest.json`
   load in Chrome, Edge and Firefox. Do not split them into a copy per browser.
 - **No network.** The extension makes no requests and loads no remote code.
-- Bump `version` in `auto-pen/manifest.json` and add a `CHANGELOG.md`
+- Bump `version` in `extension/manifest.json` and add a `CHANGELOG.md`
   entry for every user-visible change.
 - Line endings are LF (`.gitattributes`).
 
@@ -109,7 +111,7 @@ Decisions the owner made after trying other arrangements; keep them.
   preview does measure its panel, which is why `loadImageFile` shows the tab
   first.
 
-Icons live in `auto-pen/icons/`. Chrome does not take SVG for manifest
+Icons live in `extension/icons/`. Chrome does not take SVG for manifest
 icons, so the PNG files are committed. `icon.svg` is the source for 48 and
 128 px and for the Manage page header; `icon-small.svg` is a simpler drawing on
 a pixel grid for 16 and 32 px. After changing either SVG, run
@@ -277,8 +279,8 @@ shape: change the rules only with `tests/trace_test.js` and real examples
   web page and in an iframe, the right-click menu (opened with a real
   right-click and read from the browser's own window), recording. Run it after
   touching `manifest.json`, `background.js` or `content.js`.
-- `node --check auto-pen/*.js` catches syntax errors quickly.
-- `npx web-ext lint --source-dir auto-pen` is the check Mozilla runs on
+- `node --check extension/*.js` catches syntax errors quickly.
+- `npx web-ext lint --source-dir extension` is the check Mozilla runs on
   an upload. Two warnings are expected, see "Browsers".
 - Manual checks that automation does not cover: the hotkeys in both browsers,
   the context menu on a real site in Chrome, and a real signing site. On

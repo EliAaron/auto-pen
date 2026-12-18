@@ -1,6 +1,6 @@
 """End-to-end check of the extension in a real Firefox.
 
-Loads `auto-pen/` as a temporary add-on, the way about:debugging does,
+Loads `extension/` as a temporary add-on, the way about:debugging does,
 and goes through the parts that differ between browsers:
 
 1. The Manage page with the real extension storage: draw a signature, save it,
@@ -40,7 +40,7 @@ from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-EXT = ROOT / "auto-pen"
+EXT = ROOT / "extension"
 UUID = "0a51c6a0-6f6b-4c0e-9d57-5b1d1c0ffee0"  # fixed, so that the Manage page has a known address
 
 PAD_PAGE = """<!DOCTYPE html>

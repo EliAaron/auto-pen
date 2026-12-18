@@ -33,7 +33,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MANAGE = (ROOT / "auto-pen" / "manage.html").as_uri()
+MANAGE = (ROOT / "extension" / "manage.html").as_uri()
 
 # In-memory stand-in for chrome.storage.local, enough for manage.js.
 STUB = """
@@ -90,7 +90,7 @@ ENDS = "result.strokes.map(s => [...s[0], ...s[s.length - 1]])"
 
 def icon_problems() -> list:
     """Every icon the manifest names must exist and be a PNG of the size it is declared for."""
-    ext = ROOT / "auto-pen"
+    ext = ROOT / "extension"
     manifest = json.loads((ext / "manifest.json").read_text(encoding="utf-8"))
     declared = list(manifest.get("icons", {}).items()) + list(manifest.get("action", {}).get("default_icon", {}).items())
     problems = [] if declared else ["icons: the manifest declares none"]
