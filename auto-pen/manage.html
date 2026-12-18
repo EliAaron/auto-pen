@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Auto Pen: your signatures</title>
+<link rel="icon" type="image/png" href="icons/icon-32.png">
+<style>
+  :root { --ink: #1d4f91; --line: #ddd; --muted: #666; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+  /* The page fills the window: header, then the work area, which takes what is left. */
+  main { max-width: 1000px; height: 100vh; margin: 0 auto; padding: 22px 20px 14px; display: flex; flex-direction: column; }
+  h1 { font-size: 22px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 30px; height: 30px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  #list { display: flex; flex-direction: column; gap: 8px; }
+  .card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .card canvas { flex: none; width: 132px; height: 48px; background: #fff; border: 1px dashed #e4e4e4; border-radius: 6px; }
+  .card .name { flex: 1; min-width: 120px; font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; }
+  .card .row { flex: none; }
+  .badge { font-size: 11px; font-weight: 500; background: #e7f3ea; color: #2b7a3d; padding: 1px 7px; border-radius: 10px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: 5px 11px; border-radius: 6px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  button:hover { background: #f2f2f2; }
+  button.primary { background: #3a9d4b; border-color: #3a9d4b; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.danger { color: #b3261e; }
+  .empty { color: var(--muted); font-style: italic; margin: 0; }
+  #drop { border: 2px dashed #bbb; border-radius: 10px; background: #fff; padding: 22px; text-align: center; color: var(--muted); cursor: pointer; }
+  #drop.over { border-color: var(--ink); background: #eef4fb; }
+  #importArea { display: none; }
+  .done { color: #2b7a3d; font-size: 13px; margin: 10px 0 0; }
+  .done:empty { display: none; }
+  #preview { width: 100%; max-height: 336px; margin: 0 auto; background: #fff; border: 1px solid #eee; border-radius: 6px; display: block; cursor: pointer; }
+  #editRow { margin: 0 0 12px; }
+  #editRow button { padding: 4px 8px; font-size: 13px; }
+  .controls { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 12px; align-items: center; margin: 12px 0; }
+  input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #ccc; border-radius: 6px; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .hint .first { color: #d9480f; }
+  .hint .last { color: var(--ink); }
+  .padBox { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+  .padBox canvas { display: block; width: 100%; cursor: crosshair; }
+  .padBox .baseline { position: absolute; left: 4%; right: 4%; bottom: 22%; border-top: 2px solid #d6d6d6; pointer-events: none; }
+  .padBox .tag { position: absolute; top: 8px; left: 12px; font-size: 12px; color: #aaa; pointer-events: none; }
+  #testPad { aspect-ratio: 3.3 / 1; cursor: default; }
+  #newPad { aspect-ratio: 3 / 1; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  select { font: inherit; padding: 5px 8px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+  /* The work area: tabs down the left side, one panel at a time on the right. */
+  /* Its size comes from the window alone, never from what the tab holds: a long panel scrolls inside. */
+  #work { flex: 1 1 0; min-height: 540px; display: flex; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  #tabs { flex: 0 0 210px; display: flex; flex-direction: column; background: #f0f0ed; border-right: 1px solid var(--line); padding: 8px 0; }
+  #tabs button { text-align: left; border: 0; border-left: 3px solid transparent; border-radius: 0; background: none; padding: 10px 14px 10px 13px; color: #444; }
+  #tabs button:hover { background: #e7e7e3; }
+  #tabs button[aria-selected=true] { background: #fff; border-left-color: var(--ink); color: #111; font-weight: 600; }
+  #panels { flex: 1; min-width: 0; padding: 16px 18px 18px; overflow-y: auto; }
+  #panels .sub { margin-bottom: 10px; }
+  @media (max-width: 720px) {
+    #work { flex-direction: column; }
+    #tabs { flex: none; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 0; }
+    #tabs button { border-left: 0; border-bottom: 3px solid transparent; padding: 9px 12px; }
+    #tabs button[aria-selected=true] { border-bottom-color: var(--ink); }
+  }
+  #keysTable { border-collapse: collapse; margin: 0 0 6px; }
+  #keysTable td { padding: 9px 28px 9px 0; border-bottom: 1px solid #eee; }
+  #keysTable .unset { color: var(--muted); font-style: italic; }
+  kbd { background: #fff; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><img id="logo" src="icons/icon.svg" alt="">Auto Pen</h1>
+  <p class="sub">Right-click any signature pad on a website to draw one of your signatures<span id="subKey">, or press <span data-key="draw-signature"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span> to draw the default</span>.</p>
+
+  <div id="work">
+    <div id="tabs" role="tablist" aria-orientation="vertical">
+      <button role="tab" id="tab-list" data-tab="list" aria-controls="panel-list" aria-selected="true">My signatures</button>
+      <button role="tab" id="tab-test" data-tab="test" aria-controls="panel-test" aria-selected="false" tabindex="-1">Test pad</button>
+      <button role="tab" id="tab-draw" data-tab="draw" aria-controls="panel-draw" aria-selected="false" tabindex="-1">Draw new signature</button>
+      <button role="tab" id="tab-image" data-tab="image" aria-controls="panel-image" aria-selected="false" tabindex="-1">Add signature from image</button>
+      <button role="tab" id="tab-backup" data-tab="backup" aria-controls="panel-backup" aria-selected="false" tabindex="-1">Backup file</button>
+      <button role="tab" id="tab-keys" data-tab="keys" aria-controls="panel-keys" aria-selected="false" tabindex="-1">Shortcuts</button>
+    </div>
+    <div id="panels">
+      <section id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+        <div id="list"></div>
+      </section>
+
+      <section id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+        <p class="sub">Shows how a signing website receives your signature. Choose a signature and press Draw. You cannot draw here yourself: to add a signature, use one of the other tabs.</p>
+        <div class="padBox"><canvas id="testPad"></canvas><div class="baseline"></div><span class="tag">test pad</span></div>
+        <div class="toolbar">
+          <select id="testSel"></select>
+          <button id="testDraw" class="primary">▶ Draw</button>
+          <button id="testClear">Clear</button>
+          <label class="hint"><input type="checkbox" id="testSlow"> slow motion</label>
+        </div>
+      </section>
+
+      <section id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" hidden>
+        <p class="sub">Sign with your mouse, touchpad or pen. It is saved size-independent, so it fits any signing box.</p>
+        <div class="padBox"><canvas id="newPad"></canvas><div class="baseline"></div><span class="tag">sign here</span></div>
+        <div class="toolbar">
+          <input type="text" id="newName" placeholder="Name" size="22">
+          <button id="newSave" class="primary" disabled>Save signature</button>
+          <button id="newPlay" disabled>▶ Play it back</button>
+          <button id="newUndo" disabled>Undo stroke</button>
+          <button id="newClear" disabled>Clear</button>
+        </div>
+        <p id="newInfo" class="done" role="status"></p>
+      </section>
+
+      <section id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+        <div id="drop">Drop an image here, <u>choose a file</u>, or paste one (<kbd>Ctrl</kbd>+<kbd>V</kbd>)<br>
+          <span class="hint">A photo or scan of your signature on plain paper works best. Dark ink on a light background.</span>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <p id="impDone" class="done" role="status"></p>
+
+        <div id="importArea">
+          <canvas id="preview"></canvas>
+          <div class="controls">
+            <label for="thr">Sensitivity</label>
+            <input type="range" id="thr" min="20" max="240" value="128">
+            <span id="thrVal" class="hint"></span>
+            <label for="minLen">Ignore dots smaller than</label>
+            <input type="range" id="minLen" min="2" max="40" value="8">
+            <span id="minLenVal" class="hint"></span>
+            <label for="dropLines">Printed line</label>
+            <span><input type="checkbox" id="dropLines" checked> <label for="dropLines" class="hint">remove a printed line under the signature</label></span>
+            <span></span>
+            <label for="dir">Writing direction</label>
+            <span><select id="dir"><option value="rtl">Right to left</option><option value="ltr">Left to right</option></select>
+              <span class="hint">the side your signature starts on</span></span>
+            <span></span>
+          </div>
+          <p class="hint" style="margin-top:0">The coloured line is how the pen will move: it starts <b class="first">orange</b> and ends
+            <b class="last">blue</b>, and each numbered dot is where the pen touches down.
+            If parts of the signature are missing, raise Sensitivity. If the paper or shadows are picked up, lower it.</p>
+          <div class="row" id="editRow">
+            <span class="hint" id="editHint">Wrong order? Click a line, then:</span>
+            <button id="edReverse" disabled>⇄ Draw it the other way</button>
+            <button id="edEarlier" disabled>◀ Draw it earlier</button>
+            <button id="edLater" disabled>Draw it later ▶</button>
+            <button id="edDelete" class="danger" disabled>Remove it</button>
+            <button id="edReset" disabled>Undo my changes</button>
+          </div>
+          <div class="row">
+            <input type="text" id="impName" placeholder="Name" size="22">
+            <button id="impSave" class="primary">Save signature</button>
+            <button id="impPlay">▶ Play order</button>
+            <button id="impCancel">Cancel</button>
+            <span id="impInfo" class="hint"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+        <p class="sub">A backup file holds all your saved signatures. Save one to keep them safe, or to move them to another computer or browser. Loading a file adds the signatures that are missing here and never replaces any.</p>
+        <div class="toolbar">
+          <button id="backupSave">Save a backup file</button>
+          <button id="backupLoad">Load a backup file</button>
+          <input type="file" id="backupFile" accept=".json,application/json" hidden>
+        </div>
+        <p id="backupInfo" class="hint">The file contains your signatures. Keep it private.</p>
+      </section>
+
+      <section id="panel-keys" role="tabpanel" aria-labelledby="tab-keys" hidden>
+        <p class="sub">Keyboard shortcuts work on any web page that has a signature pad.</p>
+        <table id="keysTable">
+          <tr><td>Draw the default signature</td><td data-key="draw-signature"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td></tr>
+          <tr><td>Record a new signature on the page</td><td data-key="record-signature"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td></tr>
+        </table>
+        <div class="toolbar">
+          <button id="keysChange">Change shortcuts</button>
+          <span id="keysHelp" class="hint">Opens <code>chrome://extensions/shortcuts</code>, the browser's own page for this.</span>
+        </div>
+        <p class="hint" style="margin-top:18px">Without the keyboard: right-click a signature pad and choose one of your signatures, or "Record new signature".</p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="replay.js"></script>
+<script src="pad.js"></script>
+<script src="trace.js"></script>
+<script src="manage.js"></script>
+</body>
+</html>

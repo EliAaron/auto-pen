@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Pen: Signature Autofill",
+  "short_name": "Auto Pen",
+  "version": "2.9",
+  "description": "Save your handwritten signature once, then draw it automatically on any online signature pad with a right-click or a hotkey.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "replay.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "draw-signature": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Draw the default signature on the visible signature pad"
+    },
+    "record-signature": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Record a new signature on the visible signature pad"
+    }
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Auto Pen: your signatures",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "manage.html",
+    "open_in_tab": true
+  },
+  "homepage_url": "https://github.com/EliAaron/auto-pen",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "auto-pen@eliaaron.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

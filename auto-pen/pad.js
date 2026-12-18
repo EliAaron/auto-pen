@@ -1,8 +1,10 @@
 // A small signature pad that behaves like the ones on signing websites:
 // pointerdown on the canvas starts a stroke, pointermove / pointerup are tracked on the window.
 // It does NOT check isTrusted, so it reacts to replayed events exactly like a real site would.
+// With `locked` it takes replayed strokes only and ignores the user's own mouse, pen or finger:
+// that is the test pad, which shows a replay and is not a place to sign.
 class SimplePad {
-  constructor(canvas, { color = '#1d4f91', width = 2.6, onChange } = {}) {
+  constructor(canvas, { color = '#1d4f91', width = 2.6, onChange, locked = false } = {}) {
     this.c = canvas;
     this.color = color;
     this.width = width;
@@ -14,7 +16,7 @@ class SimplePad {
 
     canvas.style.touchAction = 'none';
     canvas.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || (locked && e.isTrusted)) return;
       e.preventDefault();
       this.cur = [this.pt(e)];
       this.strokes.push(this.cur);

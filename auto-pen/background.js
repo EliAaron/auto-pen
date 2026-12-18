@@ -49,7 +49,7 @@ async function send(tabId, msg, frameId) {
       });
       await chrome.tabs.sendMessage(tabId, msg, opts);
     } catch (err) {
-      console.warn('Signature Stamp: cannot run on this page', err);
+      console.warn('Auto Pen: cannot run on this page', err);
     }
   }
 }
