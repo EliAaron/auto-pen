@@ -67,6 +67,18 @@ likely to be on the slow side, because the account is new and the extension
 asks for access to all websites. The result comes by email. If it is rejected,
 the email says which rule; fix that, upload again, resubmit.
 
+What cost time at the first submission (2.9, December 2026):
+
+- The account settings ask for a trader declaration (non-trader for a private
+  person) and a public contact email, which must be verified before anything
+  can be submitted. The publisher name defaults to the account's email address.
+- **Save draft** once lost a whole filled-in Store listing. Save after every
+  few fields and reload the page to see that they stayed.
+- The Homepage URL and Support URL fields did not keep their values. They are
+  optional and were left empty.
+- The test instructions box takes 500 characters.
+- The warning about broad host permissions appears twice and is expected.
+
 ### A later version
 
 Open the item in the dashboard, **Package** tab, **Upload new package**, choose
@@ -192,6 +204,17 @@ To test:
 The extension makes no network requests and contains no remote, minified or generated code. The package is the source; there is no build step. Source: https://github.com/EliAaron/auto-pen
 
 The content script runs on all sites because a signature pad can be on any page. It only acts when the user picks a menu entry or presses a shortcut, and it never clicks a site's confirm or submit button.
+```
+
+Chrome's box takes 500 characters at most, so there use this shorter text:
+
+```
+No login needed.
+1. Click the toolbar icon. On the Manage page, tab "Draw new signature": draw something, name it, press "Save signature".
+2. Open https://szimek.github.io/signature_pad/ (a public signature pad demo).
+3. Right-click the pad and choose "Draw: <name>", or press Alt+Shift+S. The signature is drawn on the pad.
+
+No network requests, no remote or minified code. It acts only on the user's command and never clicks a site's confirm button. Source: https://github.com/EliAaron/auto-pen
 ```
 
 ## Pictures
