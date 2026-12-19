@@ -108,20 +108,37 @@ account (or register one). There is no fee.
    - Summary: the text under "Summary" below.
    - Description: the text under "Long description" below.
    - Experimental: no. Requires payment: no.
-   - Categories: **Other**. One is enough.
+   - Categories: none fits; tick **My add-on doesn't fit into any of the
+     categories** (there is no "Other").
    - Support email: yours. Support website: the Support link above.
    - License: **MIT License**.
    - Privacy policy: tick that the add-on has one and paste the text of
      `PRIVACY.md`.
    - Notes for reviewers: the text under "Notes for the reviewer" below.
 7. **Submit Version**.
-8. Afterwards, on the add-on's page in the Developer Hub, add the four
-   screenshots from `store/`.
+8. Afterwards, on the add-on's page in the Developer Hub: **Edit Product
+   Page**, **Images**, **Edit**. Upload `extension/icons/icon-128.png` as the
+   add-on icon (Mozilla does not take it from the package and shows a green
+   puzzle piece until then) and the four screenshots from `store/` with a
+   caption each:
+   - On a website: right-click the pad and choose a signature
+   - Your saved signatures
+   - Add a signature from a photo or scan
+   - Test pad: see how a signature will be drawn
 
 Mozilla signs the file after the automatic checks, and the add-on is then
 listed. A person may review it later and write to you if something has to
-change. The add-on id is `auto-pen@eliaaron.github.io` (in the manifest). It
-cannot be changed after this first upload.
+change.
+
+The first submission went this way (December 2026): accept both boxes of the
+distribution agreement, choose **On this site**, upload, tick Firefox only,
+fill in the description form, and only then comes the source code question.
+The add-on address is `auto-pen`
+(<https://addons.mozilla.org/firefox/addon/auto-pen/>). The privacy policy box
+may show the `**` of `PRIVACY.md` as plain text; check the public page.
+
+The add-on id is `auto-pen@eliaaron.github.io` (in the manifest). It cannot be
+changed after the first upload.
 
 ### A later version
 
